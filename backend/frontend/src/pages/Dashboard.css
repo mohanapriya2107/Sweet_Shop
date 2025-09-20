@@ -1,0 +1,174 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #a8edea, #fed6e3);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 30px;
+}
+
+.dashboard {
+  background-color: #fff;
+  padding: 30px 25px;
+  border-radius: 15px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 1000px;
+}
+
+.dashboard h1 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 25px;
+  color: #ff758c;
+}
+
+.message {
+  text-align: center;
+  padding: 10px 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.message.green { background-color: #d4edda; color: #155724; }
+.message.red { background-color: #f8d7da; color: #721c24; }
+
+/* Search form */
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  justify-content: center;
+}
+
+.search-form input {
+  flex: 1 1 120px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 0.9rem;
+}
+
+.search-form button {
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: 8px;
+  background-color: #ff758c;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+  flex: 0 0 auto;
+}
+
+.search-form button:hover { background-color: #ff4d6d; }
+
+.search-form input:focus {
+  border-color: #ff758c;
+  outline: none;
+  box-shadow: 0 0 5px rgba(255,117,140,0.4);
+}
+
+/* Cards container */
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.sweet-card {
+  background-color: #fff;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.sweet-card:hover { 
+  transform: translateY(-5px); 
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15); 
+}
+
+.sweet-card h3 { color: #ff758c; margin-bottom: 10px; }
+.sweet-card p { margin: 5px 0; font-weight: 500; }
+
+/* Card buttons container */
+.sweet-card .card-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 8px; /* space between buttons */
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.sweet-card button {
+  flex: 1 1 auto;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+/* Purchase button */
+.sweet-card button.purchase-btn { background-color: #ff758c; color: #fff; }
+.sweet-card button.purchase-btn:hover { background-color: #ff4d6d; }
+
+/* Edit button */
+.sweet-card button.edit-btn { background-color: #6c757d; color: #fff; }
+.sweet-card button.edit-btn:hover { background-color: #495057; }
+
+/* Delete button (admin only) */
+.sweet-card button.delete-btn { background-color: #dc3545; color: #fff; }
+.sweet-card button.delete-btn:hover { background-color: #a71d2a; }
+
+.sweet-card.low-stock { border: 2px solid #ff758c; background-color: #fff0f3; }
+
+/* Add / Update Sweet Form */
+.sweet-form {
+  background-color: #fff0f3;
+  padding: 20px;
+  border-radius: 12px;
+  max-width: 500px;
+  margin: 0 auto 40px auto;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.sweet-form h3 { text-align: center; margin-bottom: 15px; color: #ff758c; }
+
+.sweet-form input { width: 100%; margin-bottom: 12px; padding: 10px 12px; border: 1px solid #ccc; border-radius: 8px; }
+
+.sweet-form button {
+  width: 48%;
+  margin-right: 4%;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: #ff758c;
+  color: #fff;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.sweet-form button:hover { background-color: #ff4d6d; }
+.sweet-form button:last-child { margin-right: 0; background-color: #6c757d; }
+.sweet-form button:last-child:hover { background-color: #495057; }
+
+/* Responsive */
+@media (max-width: 992px) { .cards-container { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) {
+  .cards-container { grid-template-columns: 1fr; }
+  .search-form input, .search-form button { width: 48%; }
+  .search-form { justify-content: space-between; }
+  .sweet-form button { width: 100%; margin-right: 0; margin-bottom: 8px; }
+}
